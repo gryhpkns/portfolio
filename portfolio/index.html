@@ -3,19 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Your Name, Your Title</title>
-<meta name="claude:search" content="A single-page personal portfolio template with a sticky nav, hero intro, about, experience timeline, selected projects, skills and contact sections. Warm off-white editorial look with dark mode. Similar to a developer or designer résumé site.">
-<meta name="description" content="Your Name is a your-title in Your City.">
-<meta name="theme-color" content="#eeebe3">
+<title>Gary, Graphic Designer</title>
+<meta name="claude:search" content="A single-page graphic design portfolio with a sticky nav, intro, about, experience, a selected work section of expandable dropdowns each holding an image carousel with captions, and contact. Blue accent on dark grey with a light mode. Covers brand assets, digital marketing, print, social media and sports graphics.">
+<meta name="description" content="Gary is a graphic designer in London, Ontario, creating brand assets, digital marketing, print collateral, social media and sports graphics.">
+<meta name="theme-color" content="#1c2026">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
 <style>
 :root{
-  --bg:#eeebe3;
-  --surface:#f7f5ef;
-  --text:#1d1c19;
-  --muted:#6b675c;
-  --line:#d8d3c4;
-  --accent:#b4441f;
+  --bg:#eef1f5;
+  --surface:#ffffff;
+  --text:#1f242b;
+  --muted:#566070;
+  --line:#d5dbe4;
+  --accent:#1f5fd6;
   --accent-text:#ffffff;
+  --display:"Anton",Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;
   color-scheme:light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -23,24 +27,24 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#16150f;
-    --surface:#1f1e17;
-    --text:#ece9df;
-    --muted:#9d9886;
-    --line:#35332a;
-    --accent:#e8794f;
-    --accent-text:#16150f;
+    --bg:#1c2026;
+    --surface:#252a32;
+    --text:#e7ebf0;
+    --muted:#98a2b0;
+    --line:#343b45;
+    --accent:#4d8dff;
+    --accent-text:#0f1620;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#16150f;
-  --surface:#1f1e17;
-  --text:#ece9df;
-  --muted:#9d9886;
-  --line:#35332a;
-  --accent:#e8794f;
-  --accent-text:#16150f;
+  --bg:#1c2026;
+  --surface:#252a32;
+  --text:#e7ebf0;
+  --muted:#98a2b0;
+  --line:#343b45;
+  --accent:#4d8dff;
+  --accent-text:#0f1620;
   color-scheme:dark;
 }
 html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
@@ -49,7 +53,7 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font-family:Georgia,"Times New Roman",serif;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
 }
@@ -62,8 +66,8 @@ body::before{
   z-index:10;
 }
 a{color:inherit}
-.sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4,.brand,.work .t{font-family:var(--display);font-weight:400}
+.wrap{max-width:1400px;margin:0 auto;padding:0 24px}
 header.nav{
   position:sticky;
   top:env(safe-area-inset-top,0px);
@@ -72,15 +76,9 @@ header.nav{
   border-bottom:1px solid var(--line);
 }
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
-.brand{font-weight:700;text-decoration:none;white-space:nowrap}
+.brand{font-size:22px;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
 .nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;overflow-x:auto}
-.nav li a{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size:14px;
-  color:var(--muted);
-  text-decoration:none;
-  white-space:nowrap;
-}
+.nav li a{font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap}
 .nav li a:hover{color:var(--accent)}
 .theme-btn{
   background:none;
@@ -94,116 +92,162 @@ header.nav{
 }
 .hero{padding:96px 0 72px}
 .eyebrow{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size:13px;
   letter-spacing:.12em;
   text-transform:uppercase;
   color:var(--accent);
   margin:0 0 16px;
 }
-.hero h1{font-size:clamp(40px,8vw,72px);line-height:1.05;margin:0 0 20px;letter-spacing:-.02em}
+.hero h1{font-size:clamp(48px,9vw,120px);line-height:1;margin:0 0 20px;letter-spacing:.01em;text-transform:uppercase}
 .hero p.lead{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:640px;margin:0 0 32px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size:15px;
   padding:12px 22px;
   border-radius:8px;
   text-decoration:none;
-  border:1px solid var(--text);
+  border:1px solid var(--line);
 }
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text);font-weight:600}
 section{padding:72px 0;border-top:1px solid var(--line)}
 section h2{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size:13px;
+  font-size:18px;
   letter-spacing:.12em;
   text-transform:uppercase;
   color:var(--muted);
   margin:0 0 32px;
 }
 .about{display:grid;grid-template-columns:1fr;gap:32px}
-.about p{margin:0 0 16px;font-size:19px}
-.facts{
-  list-style:none;
-  margin:0;
-  padding:0;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size:14px;
-  color:var(--muted);
-}
+.about p{margin:0 0 16px;font-size:18px}
+.facts{list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted)}
 .facts li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
-.facts b{color:var(--text);font-weight:600}
+.facts b{color:var(--text);font-weight:600;text-align:right}
 .job{display:grid;grid-template-columns:1fr;gap:6px;padding:0 0 40px;margin:0 0 40px;border-bottom:1px solid var(--line)}
 .job:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
-.job .when{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size:13px;
-  color:var(--muted);
-}
-.job h3{margin:0;font-size:22px}
-.job .org{color:var(--accent);font-style:italic}
+.job .when{font-size:13px;color:var(--muted)}
+.job h3{margin:0;font-size:28px;letter-spacing:.02em}
+.job .org{color:var(--accent)}
 .job ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
 .job li{margin-bottom:6px}
-.cards{display:grid;grid-template-columns:1fr;gap:20px}
-.card{
+.work-list{display:grid;gap:12px}
+.work{
   background:var(--surface);
   border:1px solid var(--line);
   border-radius:12px;
-  padding:24px;
+  overflow:hidden;
 }
-.thumb{
+.work[open]{border-color:var(--accent)}
+.work summary{
+  list-style:none;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:20px 24px;
+}
+.work summary::-webkit-details-marker{display:none}
+.work summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.work .t{display:block;font-size:26px;letter-spacing:.02em}
+.work .c{display:block;font-size:14px;color:var(--muted)}
+.work summary::after{
+  content:"";
+  flex:none;
+  width:10px;
+  height:10px;
+  border-right:2px solid var(--accent);
+  border-bottom:2px solid var(--accent);
+  transform:rotate(45deg);
+  transition:transform .2s;
+  margin-right:4px;
+}
+.work[open] summary::after{transform:rotate(-135deg)}
+.work-body{padding:0 24px 24px}
+.carousel{position:relative;max-width:900px;margin:0 auto}
+.track{
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;margin:0}
+.media{
   aspect-ratio:16/10;
   background:var(--line);
   border-radius:8px;
-  margin-bottom:16px;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  color:var(--muted);
+  font-size:14px;
 }
-.card h3{margin:0 0 8px;font-size:20px}
-.card p{margin:0 0 14px;color:var(--muted);font-size:16px}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.slide figcaption{padding:16px 4px 0}
+.slide h4{margin:0 0 4px;font-size:20px;letter-spacing:.02em}
+.slide p{margin:0;color:var(--muted);font-size:15px}
+.ctrl{
+  position:absolute;
+  top:calc((100% - 78px) / 2);
+  transform:translateY(-50%);
+  width:38px;
+  height:38px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--text);
+  cursor:pointer;
+  font-size:18px;
+  line-height:1;
+  display:grid;
+  place-items:center;
+  opacity:.92;
+}
+.ctrl:hover{border-color:var(--accent);color:var(--accent)}
+.ctrl.prev{left:10px}
+.ctrl.next{right:10px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:999px;
+  border:0;
+  padding:0;
+  background:var(--line);
+  cursor:pointer;
+}
+.dot.on{background:var(--accent);width:22px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .tags li{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size:12px;
+  font-size:13px;
   border:1px solid var(--line);
   border-radius:999px;
-  padding:4px 12px;
+  padding:4px 14px;
   color:var(--muted);
 }
 .skills{display:grid;grid-template-columns:1fr;gap:28px}
-.skills h3{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size:15px;
-  margin:0 0 12px;
-}
-.contact p{font-size:clamp(22px,4vw,32px);margin:0 0 24px;max-width:600px;line-height:1.3}
+.skills h3{font-size:20px;letter-spacing:.02em;margin:0 0 12px}
+.contact p{font-size:clamp(22px,4vw,32px);margin:0 0 24px;max-width:600px;line-height:1.3;letter-spacing:-.01em}
 .contact a.mail{color:var(--accent)}
-.links{display:flex;flex-wrap:wrap;gap:20px;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size:15px}
-footer{
-  border-top:1px solid var(--line);
-  padding:32px 0;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size:13px;
-  color:var(--muted);
-}
+.links{display:flex;flex-wrap:wrap;gap:20px;font-size:15px}
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:13px;color:var(--muted)}
 @media (min-width:720px){
   .about{grid-template-columns:1.6fr 1fr}
   .job{grid-template-columns:180px 1fr;gap:32px}
-  .cards{grid-template-columns:1fr 1fr}
-  .skills{grid-template-columns:repeat(3,1fr)}
+  .skills{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
 <body>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top">Your Name</a>
+    <a class="brand" href="#top">Gary</a>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Focus</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle theme">◐</button>
@@ -213,11 +257,11 @@ footer{
 <main id="top">
   <div class="wrap">
     <div class="hero">
-      <p class="eyebrow">Your City, Province</p>
-      <h1>Your Name,<br>Your Job Title</h1>
-      <p class="lead">One or two sentences on what you do, who you do it for, and the kind of work you want more of.</p>
+      <p class="eyebrow">London, Ontario</p>
+      <h1>Gary,<br>Graphic Designer</h1>
+      <p class="lead">Brand assets, digital marketing, print collateral and social media design, built in close collaboration with marketing and content teams.</p>
       <div class="btns">
-        <a class="btn primary" href="#projects">See my work</a>
+        <a class="btn primary" href="#work">See my work</a>
         <a class="btn" href="#contact">Get in touch</a>
       </div>
     </div>
@@ -228,14 +272,14 @@ footer{
       <h2>About</h2>
       <div class="about">
         <div>
-          <p>Opening paragraph about your background and what drives your work. Keep it conversational and specific.</p>
-          <p>Second paragraph about your approach, the tools you favour, or what you are focused on right now.</p>
+          <p>I'm a graphic designer at a large firm, working directly with marketing and content team members to turn ideas into polished brand, digital and print work.</p>
+          <p>My background spans corporate communications, e-commerce, merchandise and packaging, with a growing focus on sports graphics.</p>
         </div>
         <ul class="facts">
-          <li><span>Based in</span><b>Your City</b></li>
-          <li><span>Focus</span><b>Your Specialty</b></li>
-          <li><span>Experience</span><b>X years</b></li>
-          <li><span>Status</span><b>Open to work</b></li>
+          <li><span>Based in</span><b>London, Ontario</b></li>
+          <li><span>Previously</span><b>Vancouver</b></li>
+          <li><span>Role</span><b>Graphic Designer</b></li>
+          <li><span>Works with</span><b>Marketing &amp; content teams</b></li>
         </ul>
       </div>
     </div>
@@ -245,85 +289,187 @@ footer{
     <div class="wrap">
       <h2>Experience</h2>
       <article class="job">
-        <div class="when">2022 – Present</div>
+        <div class="when">Current</div>
         <div>
-          <h3>Job Title, <span class="org">Company Name</span></h3>
+          <h3>Graphic Designer</h3>
           <ul>
-            <li>Key achievement with a measurable result.</li>
-            <li>Responsibility or project you led.</li>
-            <li>Tools, technologies or methods used.</li>
+            <li>Brand assets, digital marketing, print and collateral, and social media design.</li>
+            <li>Direct collaboration with marketing and content team members.</li>
+            <li>Design support across FAS, Corp Comms and Tax service lines.</li>
           </ul>
         </div>
       </article>
       <article class="job">
-        <div class="when">2019 – 2022</div>
+        <div class="when">Previous</div>
         <div>
-          <h3>Job Title, <span class="org">Previous Company</span></h3>
+          <h3><span class="org">BDO Canada</span> &amp; <span class="org">Creator Warehouse</span></h3>
           <ul>
-            <li>Key achievement with a measurable result.</li>
-            <li>Responsibility or project you led.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="job">
-        <div class="when">2016 – 2019</div>
-        <div>
-          <h3>Job Title, <span class="org">Earlier Company</span></h3>
-          <ul>
-            <li>Short description of the role and what you learned.</li>
+            <li>E-commerce, merchandise and packaging design.</li>
+            <li>Brand asset development.</li>
           </ul>
         </div>
       </article>
     </div>
   </section>
 
-  <section id="projects">
+  <section id="work">
     <div class="wrap">
-      <h2>Selected Projects</h2>
-      <div class="cards">
-        <article class="card">
-          <div class="thumb"></div>
-          <h3>Project One</h3>
-          <p>Short description of the problem, your role and the outcome.</p>
-          <ul class="tags"><li>Tag</li><li>Tag</li><li>Tag</li></ul>
-        </article>
-        <article class="card">
-          <div class="thumb"></div>
-          <h3>Project Two</h3>
-          <p>Short description of the problem, your role and the outcome.</p>
-          <ul class="tags"><li>Tag</li><li>Tag</li><li>Tag</li></ul>
-        </article>
-        <article class="card">
-          <div class="thumb"></div>
-          <h3>Project Three</h3>
-          <p>Short description of the problem, your role and the outcome.</p>
-          <ul class="tags"><li>Tag</li><li>Tag</li><li>Tag</li></ul>
-        </article>
-        <article class="card">
-          <div class="thumb"></div>
-          <h3>Project Four</h3>
-          <p>Short description of the problem, your role and the outcome.</p>
-          <ul class="tags"><li>Tag</li><li>Tag</li><li>Tag</li></ul>
-        </article>
+      <h2>Selected Work</h2>
+      <div class="work-list">
+
+        <details class="work">
+          <summary><span><span class="t">Linus Tech Tips</span><span class="c">Multimedia design</span></span></summary>
+          <div class="work-body">
+            <div class="carousel">
+              <div class="track">
+                <figure class="slide">
+                  <div class="media">Image 1</div>
+                  <figcaption><h4>Title of piece</h4><p>Short description of this piece and your role.</p></figcaption>
+                </figure>
+                <figure class="slide">
+                  <div class="media">Image 2</div>
+                  <figcaption><h4>Title of piece</h4><p>Short description of this piece and your role.</p></figcaption>
+                </figure>
+                <figure class="slide">
+                  <div class="media">Image 3</div>
+                  <figcaption><h4>Title of piece</h4><p>Short description of this piece and your role.</p></figcaption>
+                </figure>
+              </div>
+              <button class="ctrl prev" type="button" aria-label="Previous image">‹</button>
+              <button class="ctrl next" type="button" aria-label="Next image">›</button>
+              <div class="dots"></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="work">
+          <summary><span><span class="t">BDO Canada</span><span class="c">Multimedia design</span></span></summary>
+          <div class="work-body">
+            <div class="carousel">
+              <div class="track">
+                <figure class="slide">
+                  <div class="media">Image 1</div>
+                  <figcaption><h4>Title of piece</h4><p>Short description of this piece and your role.</p></figcaption>
+                </figure>
+                <figure class="slide">
+                  <div class="media">Image 2</div>
+                  <figcaption><h4>Title of piece</h4><p>Short description of this piece and your role.</p></figcaption>
+                </figure>
+                <figure class="slide">
+                  <div class="media">Image 3</div>
+                  <figcaption><h4>Title of piece</h4><p>Short description of this piece and your role.</p></figcaption>
+                </figure>
+              </div>
+              <button class="ctrl prev" type="button" aria-label="Previous image">‹</button>
+              <button class="ctrl next" type="button" aria-label="Next image">›</button>
+              <div class="dots"></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="work">
+          <summary><span><span class="t">London Knights</span><span class="c">Sports graphics</span></span></summary>
+          <div class="work-body">
+            <div class="carousel">
+              <div class="track">
+                <figure class="slide">
+                  <div class="media">Image 1</div>
+                  <figcaption><h4>Title of piece</h4><p>Short description of this piece and your role.</p></figcaption>
+                </figure>
+                <figure class="slide">
+                  <div class="media">Image 2</div>
+                  <figcaption><h4>Title of piece</h4><p>Short description of this piece and your role.</p></figcaption>
+                </figure>
+                <figure class="slide">
+                  <div class="media">Image 3</div>
+                  <figcaption><h4>Title of piece</h4><p>Short description of this piece and your role.</p></figcaption>
+                </figure>
+              </div>
+              <button class="ctrl prev" type="button" aria-label="Previous image">‹</button>
+              <button class="ctrl next" type="button" aria-label="Next image">›</button>
+              <div class="dots"></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="work">
+          <summary><span><span class="t">Goat Sports Supply</span><span class="c">Sports graphics</span></span></summary>
+          <div class="work-body">
+            <div class="carousel">
+              <div class="track">
+                <figure class="slide">
+                  <div class="media">Image 1</div>
+                  <figcaption><h4>Title of piece</h4><p>Short description of this piece and your role.</p></figcaption>
+                </figure>
+                <figure class="slide">
+                  <div class="media">Image 2</div>
+                  <figcaption><h4>Title of piece</h4><p>Short description of this piece and your role.</p></figcaption>
+                </figure>
+                <figure class="slide">
+                  <div class="media">Image 3</div>
+                  <figcaption><h4>Title of piece</h4><p>Short description of this piece and your role.</p></figcaption>
+                </figure>
+              </div>
+              <button class="ctrl prev" type="button" aria-label="Previous image">‹</button>
+              <button class="ctrl next" type="button" aria-label="Next image">›</button>
+              <div class="dots"></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="work">
+          <summary><span><span class="t">Sports Posters</span><span class="c">Sports graphics</span></span></summary>
+          <div class="work-body">
+            <div class="carousel">
+              <div class="track">
+                <figure class="slide">
+                  <div class="media">Image 1</div>
+                  <figcaption><h4>Title of piece</h4><p>Short description of this piece and your role.</p></figcaption>
+                </figure>
+                <figure class="slide">
+                  <div class="media">Image 2</div>
+                  <figcaption><h4>Title of piece</h4><p>Short description of this piece and your role.</p></figcaption>
+                </figure>
+                <figure class="slide">
+                  <div class="media">Image 3</div>
+                  <figcaption><h4>Title of piece</h4><p>Short description of this piece and your role.</p></figcaption>
+                </figure>
+              </div>
+              <button class="ctrl prev" type="button" aria-label="Previous image">‹</button>
+              <button class="ctrl next" type="button" aria-label="Next image">›</button>
+              <div class="dots"></div>
+            </div>
+          </div>
+        </details>
+
       </div>
     </div>
   </section>
 
   <section id="skills">
     <div class="wrap">
-      <h2>Skills</h2>
+      <h2>Focus</h2>
       <div class="skills">
         <div>
-          <h3>Category One</h3>
-          <ul class="tags"><li>Skill</li><li>Skill</li><li>Skill</li><li>Skill</li></ul>
+          <h3>Design</h3>
+          <ul class="tags">
+            <li>Brand assets</li>
+            <li>Digital marketing</li>
+            <li>Print &amp; collateral</li>
+            <li>Social media</li>
+            <li>Sports graphics</li>
+          </ul>
         </div>
         <div>
-          <h3>Category Two</h3>
-          <ul class="tags"><li>Skill</li><li>Skill</li><li>Skill</li></ul>
-        </div>
-        <div>
-          <h3>Category Three</h3>
-          <ul class="tags"><li>Skill</li><li>Skill</li><li>Skill</li><li>Skill</li></ul>
+          <h3>Industries</h3>
+          <ul class="tags">
+            <li>FAS</li>
+            <li>Corp Comms</li>
+            <li>Tax</li>
+            <li>E-commerce</li>
+            <li>Merchandise</li>
+            <li>Packaging</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -332,18 +478,17 @@ footer{
   <section id="contact">
     <div class="wrap contact">
       <h2>Contact</h2>
-      <p>Have a project in mind or just want to say hello? Email me at <a class="mail" href="mailto:you@example.com">you@example.com</a>.</p>
+      <p>Want to work together? Email me at <a class="mail" href="mailto:you@example.com">you@example.com</a>.</p>
       <div class="links">
         <a href="#">LinkedIn</a>
-        <a href="#">GitHub</a>
-        <a href="#">Résumé (PDF)</a>
+        <a href="#">Instagram</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Your Name. All rights reserved.</div>
+  <div class="wrap">© 2026 Gary. All rights reserved.</div>
 </footer>
 
 <script>
@@ -355,6 +500,54 @@ footer{
     var current=root.getAttribute("data-theme");
     if(!current){current=dark?"dark":"light"}
     root.setAttribute("data-theme",current==="dark"?"light":"dark");
+  });
+
+  var items=document.querySelectorAll("details.work");
+  items.forEach(function(item){
+    item.addEventListener("toggle",function(){
+      if(item.open){
+        items.forEach(function(other){
+          if(other!==item){other.open=false}
+        });
+      }
+    });
+  });
+
+  document.querySelectorAll(".carousel").forEach(function(car){
+    var track=car.querySelector(".track");
+    var slides=car.querySelectorAll(".slide");
+    var dotsBox=car.querySelector(".dots");
+    var prev=car.querySelector(".prev");
+    var next=car.querySelector(".next");
+    var dots=[];
+
+    function current(){
+      return Math.round(track.scrollLeft/track.clientWidth);
+    }
+    function go(i){
+      i=Math.max(0,Math.min(slides.length-1,i));
+      track.scrollTo({left:i*track.clientWidth,behavior:"smooth"});
+    }
+    function sync(){
+      var i=current();
+      dots.forEach(function(d,n){d.classList.toggle("on",n===i)});
+    }
+
+    slides.forEach(function(_,n){
+      var d=document.createElement("button");
+      d.type="button";
+      d.className="dot";
+      d.setAttribute("aria-label","Go to image "+(n+1));
+      d.addEventListener("click",function(){go(n)});
+      dotsBox.appendChild(d);
+      dots.push(d);
+    });
+
+    prev.addEventListener("click",function(){go(current()-1)});
+    next.addEventListener("click",function(){go(current()+1)});
+    track.addEventListener("scroll",sync,{passive:true});
+    window.addEventListener("resize",sync);
+    sync();
   });
 })();
 </script>
